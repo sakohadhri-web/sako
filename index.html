@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Session</title>
+
+<style>
+*{margin:0;padding:0;font-family:Consolas,monospace}
+body{background:#000;color:#00ff66;height:100vh;overflow:hidden;cursor:pointer}
+
+/* START */
+#start{
+position:fixed;inset:0;
+display:flex;align-items:center;justify-content:center;
+font-size:14px;color:#00ff66;z-index:10}
+
+/* BACKGROUND GIF */
+#bg{
+position:fixed;
+inset:0;
+background:url("bg.gif") center/cover no-repeat;
+opacity:.12;
+display:none;
+z-index:1}
+
+/* TERMINAL */
+#terminal{
+display:none;
+position:relative;
+width:80%;
+height:70%;
+margin:10vh auto;
+border:1px solid #00ff66;
+background:rgba(0,0,0,.92);
+padding:12px;
+z-index:5}
+#content{white-space:pre-wrap;font-size:13px;line-height:1.35}
+#progress{width:100%;height:6px;background:#003b1f;margin-top:6px}
+#bar{height:100%;width:0;background:#00ff66}
+
+/* ATTACK TEXT */
+#attackMsg{
+display:none;
+position:fixed;
+top:45%;left:50%;
+transform:translate(-50%,-50%);
+font-size:22px;
+letter-spacing:3px;
+color:#00ff66;
+z-index:20}
+
+/* WINDOWS ERRORS (REAL STYLE) */
+.winErr{
+display:none;
+position:fixed;
+width:320px;
+background:#f3f3f3;
+border:1px solid #aaa;
+box-shadow:0 4px 14px rgba(0,0,0,.4);
+z-index:30}
+.winHeader{
+background:#e6e6e6;
+padding:6px 8px;
+font-size:12px;
+color:#000}
+.winBody{
+padding:14px;
+font-size:13px;
+color:#000}
+
+/* BLACK SCREEN */
+#blackout{
+display:none;
+position:fixed;
+inset:0;
+background:#000;
+z-index:50}
+
+/* PRANK */
+#prank{
+display:none;
+position:fixed;
+top:40%;left:50%;
+transform:translate(-50%,-50%);
+color:white;
+font-size:28px;
+text-align:center;
+z-index:60}
+</style>
+</head>
+
+<body>
+
+<div id="start">Click here to continue</div>
+<div id="bg"></div>
+
+<div id="terminal">
+  <div id="content"></div>
+  <div id="progress"><div id="bar"></div></div>
+</div>
+
+<div id="attackMsg">ATTACK SUCCESSFULLY CONNECTED</div>
+
+<!-- SYSTEM ERRORS -->
+<div class="winErr"><div class="winHeader">System Error</div><div class="winBody">Access is denied.</div></div>
+<div class="winErr"><div class="winHeader">System Warning</div><div class="winBody">Unexpected memory usage detected.</div></div>
+<div class="winErr"><div class="winHeader">Application Error</div><div class="winBody">The instruction referenced memory could not be read.</div></div>
+<div class="winErr"><div class="winHeader">Security Alert</div><div class="winBody">Unauthorized process detected.</div></div>
+<div class="winErr"><div class="winHeader">System Failure</div><div class="winBody">Critical service stopped unexpectedly.</div></div>
+<div class="winErr"><div class="winHeader">Network Error</div><div class="winBody">Connection lost.</div></div>
+<div class="winErr"><div class="winHeader">Runtime Error</div><div class="winBody">Application terminated.</div></div>
+<div class="winErr"><div class="winHeader">System Alert</div><div class="winBody">Security permissions changed.</div></div>
+
+<div id="blackout"></div>
+
+<div id="prank">
+😂 PRANK 😂<br><br>
+Hetha Prank W Mafih Hata Chy Attack virtual Just Prank Nbadlo Bih F Jaw A3tina Rayek W Merci L Helmi Howa Ili 7atek fl Prank  😎<br>
+<small>This Project Created By SaKo Team</small>
+</div>
+
+<audio id="hack" src="hack.mp3" loop></audio>
+<audio id="type" src="type.mp3"></audio>
+
+<script>
+const start=document.getElementById("start");
+const terminal=document.getElementById("terminal");
+const content=document.getElementById("content");
+const bar=document.getElementById("bar");
+const bg=document.getElementById("bg");
+const hack=document.getElementById("hack");
+const type=document.getElementById("type");
+const attack=document.getElementById("attackMsg");
+const prank=document.getElementById("prank");
+const blackout=document.getElementById("blackout");
+const errs=document.querySelectorAll(".winErr");
+
+/* زِدنا سطور + الوقت */
+const lines=[
+"[INFO] Initializing secure session...",
+"[NETWORK] Target detected",
+"[ACCESS] Authentication granted",
+"[SCAN] Reading data packets...",
+"[SYNC] Synchronizing modules...",
+"[MODULE] Injecting runtime handler...",
+"[TRACE] Monitoring live activity...",
+"[ANALYZE] Parsing system response...",
+"[VERIFY] Integrity check passed",
+"[COMPLETE] Session finalized"
+];
+
+let l=0,c=0,p=0,started=false;
+
+document.body.onclick=()=>{
+if(started) return;
+started=true;
+start.style.display="none";
+bg.style.display="block";
+terminal.style.display="block";
+hack.play();
+typeWriter();
+};
+
+function typeWriter(){
+if(l>=lines.length){
+hack.pause();
+
+/* نخلّيو التيرمينال واقف 6 ثواني */
+setTimeout(()=>terminal.style.display="none",6000);
+
+/* ATTACK */
+setTimeout(()=>attack.style.display="block",6500);
+setTimeout(()=>attack.style.display="none",8200);
+
+/* SYSTEM ERRORS */
+errs.forEach((e,i)=>{
+setTimeout(()=>{
+e.style.top=Math.random()*50+20+"%";
+e.style.left=Math.random()*50+20+"%";
+e.style.display="block";
+setTimeout(()=>e.style.display="none",1200);
+},8300+i*600);
+});
+
+/* FREEZE 5s */
+setTimeout(()=>{document.body.style.pointerEvents="none"},14000);
+
+/* BLACK SCREEN 10s */
+setTimeout(()=>blackout.style.display="block",15000);
+
+/* PRANK */
+setTimeout(()=>{
+blackout.style.display="none";
+prank.style.display="block";
+},25000);
+
+return;
+}
+
+if(c<lines[l].length){
+content.innerHTML+=lines[l][c];
+type.currentTime=0;type.play();
+c++;setTimeout(typeWriter,12);
+}else{
+content.innerHTML+="\n";
+p=Math.min(p+10,100);
+bar.style.width=p+"%";
+l++;c=0;setTimeout(typeWriter,120);
+}
+}
+</script>
+
+</body>
+</html>
